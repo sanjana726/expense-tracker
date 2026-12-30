@@ -1,0 +1,36 @@
+{% extends "expenses/base.html" %}
+{% block title %}Dashboard | Expense Tracker{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div><h1 class="h3 mb-1">Dashboard</h1><p class="text-muted mb-0">Keep track of where your money goes.</p></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-md-6"><div class="summary-card"><div class="muted">Total expenses</div><div class="display-6 fw-bold">₹{{ total|floatformat:2 }}</div></div></div>
+  <div class="col-md-6"><div class="summary-card"><div class="muted">Transactions</div><div class="display-6 fw-bold">{{ expenses|length }}</div></div></div>
+</div>
+<div class="card border-0 shadow-sm mb-4"><div class="card-body">
+  <form method="get" class="row g-2 align-items-end">
+    <div class="col-sm-4"><label class="form-label">Filter by month</label><input class="form-control" type="month" name="month" value="{{ selected_month }}"></div>
+    <div class="col-auto"><button class="btn btn-primary">Apply</button> <a class="btn btn-outline-secondary" href="/">Clear</a></div>
+  </form>
+</div></div>
+<div class="row g-3">
+  <div class="col-lg-8"><div class="card border-0 shadow-sm"><div class="card-body">
+    <h2 class="h5 mb-3">Expense history</h2>
+    {% if expenses %}<div class="table-responsive"><table class="table align-middle">
+      <thead><tr><th>Expense</th><th>Category</th><th>Date</th><th class="text-end">Amount</th><th>Actions</th></tr></thead>
+      <tbody>{% for expense in expenses %}<tr>
+        <td><strong>{{ expense.title }}</strong><div class="small text-muted">{{ expense.description }}</div></td>
+        <td><span class="badge text-bg-light">{{ expense.category }}</span></td><td>{{ expense.date|date:"d M Y" }}</td>
+        <td class="text-end fw-semibold">₹{{ expense.amount }}</td>
+        <td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{% url 'edit_expense' expense.pk %}">Edit</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'delete_expense' expense.pk %}">Delete</a></td>
+      </tr>{% endfor %}</tbody>
+    </table></div>{% else %}<p class="text-muted mb-0">No expenses found. Add your first expense to get started.</p>{% endif %}
+  </div></div></div>
+  <div class="col-lg-4"><div class="card border-0 shadow-sm"><div class="card-body">
+    <h2 class="h5 mb-3">By category</h2>
+    {% for item in category_totals %}<div class="d-flex justify-content-between py-2 border-bottom"><span>{{ item.category }}</span><strong>₹{{ item.total|floatformat:2 }}</strong></div>{% empty %}<p class="text-muted">Category totals will appear here.</p>{% endfor %}
+  </div></div></div>
+</div>
+{% endblock %}
