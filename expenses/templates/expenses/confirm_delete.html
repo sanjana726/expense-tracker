@@ -1,0 +1,7 @@
+{% extends "expenses/base.html" %}
+{% block content %}
+<div class="card border-0 shadow-sm mx-auto" style="max-width:560px"><div class="card-body p-4">
+<h1 class="h4">Delete expense?</h1><p>Are you sure you want to delete <strong>{{ expense.title }}</strong> (₹{{ expense.amount }})?</p>
+<form method="post">{% csrf_token %}<button class="btn btn-danger">Yes, delete</button> <a class="btn btn-outline-secondary" href="/">Cancel</a></form>
+</div></div>
+{% endblock %}
